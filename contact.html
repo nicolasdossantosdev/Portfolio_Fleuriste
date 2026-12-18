@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Quatre Tiges</title>
+  <meta name="description" content="Écrire à Élise, fleuriste à Valombre : un bouton mail et un formulaire de démonstration.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact" data-saison="printemps">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header>
+    <nav class="nav" aria-label="Principal">
+      <a class="logo" href="index.html">Quatre Tiges</a>
+      <ul>
+        <li><a href="fleurs.html">Fleurs</a></li>
+        <li><a href="atelier.html">L'atelier</a></li>
+      </ul>
+      <a class="btn" href="contact.html">Écrire à Élise</a>
+    </nav>
+  </header>
+
+  <main id="contenu" class="page">
+    <h1>Écrire à Élise</h1>
+    <div class="texte">
+      <a class="btn btn-mail" href="mailto:bonjour@quatretiges.example?subject=Demande">Envoyer un mail</a>
+      <p class="note-demo">Ce site est un projet de portfolio, cette fleuriste n'existe pas.</p>
+
+      <h2>Ou par le formulaire</h2>
+      <form class="formulaire">
+        <label>Nom <input name="nom" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Fleur
+          <select id="fleur" name="fleur"><option value="">Aucune en particulier</option></select>
+        </label>
+        <label>Message <textarea name="message" required></textarea></label>
+        <p class="avertissement">Formulaire de démonstration : rien n'est envoyé ni enregistré.</p>
+        <button class="btn" type="submit">Envoyer</button>
+      </form>
+      <p id="retour" role="status"></p>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <p>Projet de portfolio de Nicolas Dos Santos. Boutique fictive.</p>
+  </footer>
+
+  <script src="fleurs.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
