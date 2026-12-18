@@ -3,6 +3,8 @@
 
 const EMAIL = "bonjour@quatretiges.example";
 const PHRASE_PORTFOLIO = "Ce site est un projet de portfolio, ce fleuriste n'existe pas.";
+// L'accueil est à la racine, les autres pages dans html/ : on part de l'emplacement de ce script (js/) pour que les liens générés marchent des deux côtés.
+const RACINE = new URL("../", document.currentScript.src).href;
 
 function saisonDuMois(mois) {
   return saisons.find((s) => s.mois.includes(mois));
@@ -15,11 +17,21 @@ function el(balise, attributs, ...enfants) {
   return e;
 }
 
+// Le filtre et la fiche passent après # (fleurs.html#saison=hiver, fleur.html#id=pivoine) et non après ? :
+// certains serveurs (npx serve) redirigent fleur.html vers /fleur et perdent le ?, jamais le #.
+function paramAdresse(nom) {
+  return new URLSearchParams(location.hash.slice(1)).get(nom);
+}
+// Changer seulement le # ne recharge pas la page : on la reconstruit quand un filtre ou une autre fleur est choisi.
+addEventListener("hashchange", () => {
+  if (paramAdresse("saison") || paramAdresse("id")) location.reload();
+});
+
 function marquerPageCourante() {
   const page = location.pathname.split("/").pop() || "index.html";
   const cible = page === "fleur.html" ? "fleurs.html" : page;
   document.querySelectorAll(".nav a").forEach((a) => {
-    if (a.getAttribute("href") === cible) a.setAttribute("aria-current", "page");
+    if (a.pathname.split("/").pop() === cible) a.setAttribute("aria-current", "page");
   });
 }
 
@@ -30,14 +42,14 @@ function pastilleSaison(saison, courante) {
 function carteFleur(fleur, prioritaire) {
   const photo = el("img", {
     class: "photo",
-    src: "../images/" + fleur.photo,
+    src: RACINE + "images/" + fleur.photo,
     alt: fleur.nom + " (" + fleur.latin + ")",
     width: "1200",
     height: "1200",
   });
   if (!prioritaire) photo.setAttribute("loading", "lazy");
   return el("article", { class: "fleur" },
-    el("a", { href: "fleur.html?id=" + encodeURIComponent(fleur.id) },
+    el("a", { href: RACINE + "html/fleur.html#id=" + encodeURIComponent(fleur.id) },
       photo,
       el("div", { class: "fleur-corps" },
         el("h3", {}, fleur.nom),
@@ -64,7 +76,10 @@ function carrousel(nom, liste, premierPrioritaire) {
   const precedent = bouton("precedent", "Fleurs précédentes");
   const suivant = bouton("suivant", "Fleurs suivantes");
 
+  const cadre = el("div", { class: "carrousel", role: "region", "aria-label": nom });
   const majBoutons = () => {
+    // Tout tient à l'écran : les flèches ne servent à rien, on les cache.
+    cadre.classList.toggle("sans-defilement", rail.scrollWidth <= rail.clientWidth + 1);
     precedent.disabled = rail.scrollLeft <= 1;
     suivant.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
     // Un bouton désactivé ne garde pas le focus : on le passe à l'autre.
@@ -78,7 +93,8 @@ function carrousel(nom, liste, premierPrioritaire) {
   rail.addEventListener("focusin", (e) => e.target.closest(".fleur").scrollIntoView({ block: "nearest", inline: "start" }));
   new ResizeObserver(majBoutons).observe(rail);
 
-  return el("div", { class: "carrousel", role: "region", "aria-label": nom }, precedent, rail, suivant);
+  cadre.append(precedent, rail, suivant);
+  return cadre;
 }
 
 function sectionSaison(saison, enCours, premierPrioritaire) {
@@ -90,7 +106,7 @@ function sectionSaison(saison, enCours, premierPrioritaire) {
   return el("section", { class: "saison", "aria-labelledby": idTitre },
     tete,
     carrousel("Fleurs " + saison.de, fleurs.filter((f) => f.saison === saison.id), premierPrioritaire),
-    el("a", { class: "btn btn-contour lien-saison", href: "fleurs.html?saison=" + saison.id }, "Voir les fleurs " + saison.de));
+    el("a", { class: "btn btn-contour lien-saison", href: RACINE + "html/fleurs.html#saison=" + saison.id }, "Voir les fleurs " + saison.de));
 }
 
 // Les fleurs de la boutique dont la période contient le mois courant. Rien à montrer : pas de section.
@@ -130,11 +146,11 @@ function majMeta(titre, description) {
 
 function construireCatalogue() {
   const main = document.querySelector("main");
-  const choisie = saisons.find((s) => s.id === new URLSearchParams(location.search).get("saison"));
+  const choisie = saisons.find((s) => s.id === paramAdresse("saison"));
 
   const filtres = el("nav", { class: "filtres", "aria-label": "Filtrer par saison" },
     el("a", { href: "fleurs.html", ...(choisie ? {} : { "aria-current": "true" }) }, "Toutes"),
-    ...saisons.map((s) => el("a", { href: "fleurs.html?saison=" + s.id, ...(s === choisie ? { "aria-current": "true" } : {}) }, s.nom)));
+    ...saisons.map((s) => el("a", { href: "fleurs.html#saison=" + s.id, ...(s === choisie ? { "aria-current": "true" } : {}) }, s.nom)));
   main.append(filtres);
 
   if (choisie) {
@@ -157,7 +173,7 @@ function construireCatalogue() {
 
 function construireFiche() {
   const main = document.querySelector("main");
-  const i = fleurs.findIndex((f) => f.id === new URLSearchParams(location.search).get("id"));
+  const i = fleurs.findIndex((f) => f.id === paramAdresse("id"));
   if (i < 0) {
     majMeta("Fleur introuvable", "Cette fleur n'existe pas dans le catalogue de Quatre Tiges.");
     main.append(el("h1", {}, "Fleur introuvable"),
@@ -170,7 +186,7 @@ function construireFiche() {
   const apres = fleurs[(i + 1) % fleurs.length];
   majMeta(fleur.nom, fleur.nom + " (" + fleur.latin + ") : " + fleur.texte);
 
-  const lien = (f, texte) => el("a", { href: "fleur.html?id=" + encodeURIComponent(f.id) }, texte);
+  const lien = (f, texte) => el("a", { href: "fleur.html#id=" + encodeURIComponent(f.id) }, texte);
   const infos = el("div", { class: "texte" },
     el("h1", {}, fleur.nom),
     el("p", { class: "latin" }, fleur.latin),
@@ -184,7 +200,7 @@ function construireFiche() {
 
   main.append(
     el("article", { class: "fiche" },
-      el("img", { class: "photo", src: "../images/" + fleur.photo, alt: fleur.nom + " (" + fleur.latin + ")", width: "1200", height: "1200" }),
+      el("img", { class: "photo", src: RACINE + "images/" + fleur.photo, alt: fleur.nom + " (" + fleur.latin + ")", width: "1200", height: "1200" }),
       infos),
     el("nav", { class: "voisines", "aria-label": "Autres fleurs" },
       lien(avant, "← " + avant.nom), lien(apres, apres.nom + " →")));

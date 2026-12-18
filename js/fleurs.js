@@ -11,7 +11,7 @@
 
   Champs d'une fleur
     id       identifiant unique, en minuscules, sans accent ni espace. Sert dans l'adresse
-             fleur.html?id=pivoine et pour retrouver la fleur.
+             fleur.html#id=pivoine et pour retrouver la fleur.
     nom      nom affiché.
     latin    nom latin, affiché sous le nom.
     saison   "printemps", "ete", "automne" ou "hiver" (sans accent). Sert au filtre du catalogue et au regroupement par saison.
