@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- © 2026 Nicolas Dos Santos. Tous droits réservés. Projet de portfolio, boutique fictive. -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quatre Tiges, fleuriste de saison à Valombre</title>
+  <meta name="description" content="Quatre Tiges, fleuriste à Valombre : des fleurs de saison seulement, achetées à moins de 80 km. Les fleurs ont leur saison. Nous aussi.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-20 -20 40 40%22%3E%3Cg fill=%22%23EC4899%22%3E%3Ccircle cy=%22-10%22 r=%228%22/%3E%3Ccircle cx=%229.5%22 cy=%22-3%22 r=%228%22/%3E%3Ccircle cx=%226%22 cy=%228%22 r=%228%22/%3E%3Ccircle cx=%22-6%22 cy=%228%22 r=%228%22/%3E%3Ccircle cx=%22-9.5%22 cy=%22-3%22 r=%228%22/%3E%3C/g%3E%3Ccircle r=%225%22 fill=%22%2315803D%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="accueil">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header>
+    <nav class="nav" aria-label="Principal">
+      <a class="logo" href="index.html">Quatre Tiges</a>
+      <ul>
+        <li><a href="fleurs.html">Fleurs</a></li>
+        <li><a href="atelier.html">L'atelier</a></li>
+      </ul>
+      <a class="btn" href="contact.html">Écrire à Étienne</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="accueil" aria-labelledby="titre-accueil">
+      <div class="accueil-texte">
+        <h1 id="titre-accueil">Quatre Tiges</h1>
+        <p class="slogan">Les fleurs ont leur saison. Nous aussi.</p>
+        <a class="btn btn-plein" href="fleurs.html">Voir les fleurs</a>
+        <noscript><p>Le catalogue demande JavaScript : <a href="fleurs.html">voir toutes les fleurs</a>.</p></noscript>
+      </div>
+      <svg class="accueil-image" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" focusable="false">
+        <path class="blob-fond" d="M318 62C384 122 404 232 342 312C280 392 148 402 76 332C6 262 18 140 90 80C160 20 252 8 318 62Z"/>
+        <path class="tige-fleur" d="M200 215C196 270 214 320 206 372"/>
+        <path class="blob-feuille" d="M205 330C240 300 282 304 302 322C270 350 232 352 205 330Z"/>
+        <path class="blob-feuille" d="M203 300C170 270 128 272 108 290C140 320 178 322 203 300Z"/>
+        <g class="petale">
+          <circle cx="200" cy="130" r="48"/><circle cx="246" cy="164" r="48"/><circle cx="228" cy="218" r="48"/>
+          <circle cx="172" cy="218" r="48"/><circle cx="154" cy="164" r="48"/>
+        </g>
+        <circle class="coeur" cx="200" cy="180" r="30"/>
+      </svg>
+    </section>
+    <!-- Les quatre saisons sont ajoutées ici par site.js, d'après fleurs.js -->
+  </main>
+
+  <footer class="pied">
+    <p>© 2026 Nicolas Dos Santos. Projet de portfolio, boutique fictive. Photos : crédits sur chaque fiche fleur.</p>
+    <p><a href="mentions-legales.html">Mentions légales</a></p>
+  </footer>
+
+  <script src="../js/fleurs.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+/* © 2026 Nicolas Dos Santos. Tous droits réservés. */
+/* ---------- Polices (hébergées dans polices/, sous-ensemble latin) ---------- */
+@font-face {
+  font-family: "Calistoga";
+  src: url("../polices/calistoga.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../polices/inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* ---------- Palette « organique » ----------
+   Le rose (--accent) et le vert vif (--secondary) ne servent qu'en fond : le texte posé dessus est noir (--sur-accent).
+   Contrastes : texte/fond 8,7 ; blanc/primaire 5,0 ; noir/accent 6,0 ; texte atténué/fond 7,2 ; primaire/fond 4,8. */
+:root {
+  --primaire: #15803D;
+  --sur-primaire: #FFFFFF;
+  --secondaire: #22C55E;
+  --accent: #EC4899;
+  --sur-accent: #000000;
+  --fond: #F0FDF4;
+  --texte: #14532D;
+  --carte: #FFFFFF;
+  --attenue: #E8F0F1;
+  --texte-attenu: #475569;
+  --bordure: #BBF7D0;
+  --anneau: #15803D;
+
+  --rayon: 1.25rem;
+  --rayon-grand: 1.5rem;
+  --ombre: 0 10px 28px -12px rgba(20, 83, 45, 0.28), 0 2px 6px rgba(20, 83, 45, 0.08);
+  --ombre-haute: 0 18px 36px -14px rgba(20, 83, 45, 0.35), 0 4px 10px rgba(20, 83, 45, 0.1);
+  --duree: 200ms;
+  --hauteur-vague: 3rem;
+  --marge-page: max(1rem, calc((100% - 76rem) / 2));
+
+  /* Vagues de séparation : une par couleur de la section qui la suit */
+  --vague-blanche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath fill='%23FFFFFF' d='M0 48V28C180 -6 360 -4 540 22S900 54 1080 22 1300 4 1440 20V48Z'/%3E%3C/svg%3E");
+  --vague-fond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath fill='%23F0FDF4' d='M0 48V28C180 -6 360 -4 540 22S900 54 1080 22 1300 4 1440 20V48Z'/%3E%3C/svg%3E");
+  --vague-pied: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath fill='%2314532D' d='M0 48V28C180 -6 360 -4 540 22S900 54 1080 22 1300 4 1440 20V48Z'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+main { flex: 1; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: "Calistoga", Georgia, serif; font-weight: 400; line-height: 1.12; margin: 0; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: var(--primaire); text-underline-offset: 0.2em; cursor: pointer; transition: color var(--duree) ease; }
+a:hover { color: var(--texte); }
+:focus-visible { outline: 3px solid var(--anneau); outline-offset: 3px; border-radius: 0.5rem; }
+
+.evitement {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  top: -4rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--texte);
+  color: var(--fond);
+  border-radius: var(--rayon);
+  z-index: 20;
+}
+.evitement:focus { top: 0.5rem; }
+.evitement:hover { color: var(--fond); }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.5rem;
+  background: var(--accent);
+  color: var(--sur-accent);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duree) ease, border-color var(--duree) ease, color var(--duree) ease, box-shadow var(--duree) ease, transform var(--duree) ease;
+}
+.btn:hover { background: var(--carte); color: var(--sur-accent); box-shadow: var(--ombre); }
+.btn-contour { background: transparent; color: var(--texte); border-color: var(--primaire); }
+.btn-contour:hover { background: var(--primaire); border-color: var(--primaire); color: var(--sur-primaire); }
+.btn-plein { background: var(--primaire); border-color: var(--primaire); color: var(--sur-primaire); }
+.btn-plein:hover { background: var(--texte); border-color: var(--texte); color: var(--fond); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover { transform: translateY(-2px); }
+}
+
+/* ---------- Pastille de saison ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.75rem;
+  background: var(--bordure);
+  color: var(--texte);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.badge-courant { background: var(--accent); color: var(--sur-accent); }
+
+/* ---------- Navigation (identique sur toutes les pages) ---------- */
+/* Collante pour que « Écrire à Étienne » reste visible au scroll */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--carte);
+  border-radius: 0 0 var(--rayon-grand) var(--rayon-grand);
+  box-shadow: var(--ombre);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--texte);
+  font-family: "Calistoga", Georgia, serif;
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+.logo:hover { color: var(--primaire); }
+.nav ul { display: flex; gap: 0.25rem; margin-inline-start: auto; }
+.nav li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  color: var(--texte);
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--duree) ease, color var(--duree) ease;
+}
+.nav li a:hover { background: var(--fond); color: var(--primaire); }
+.nav li a[aria-current="page"] { background: var(--bordure); color: var(--texte); font-weight: 700; }
+.nav .btn { padding-block: 0.4rem; }
+@media (max-width: 29.99em) {
+  .nav .btn { flex-basis: 100%; }
+}
+@media (min-width: 60em) { .nav { padding: 0.75rem var(--marge-page); gap: 1rem 1.5rem; } .nav ul { margin-inline-end: 0.5rem; } }
+
+/* ---------- Pied de page ---------- */
+.pied {
+  position: relative;
+  margin-top: var(--hauteur-vague);
+  padding: 2rem 1rem 2.5rem;
+  background: var(--texte);
+  color: var(--fond);
+  font-size: 0.9375rem;
+}
+.pied::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(1px - var(--hauteur-vague));
+  height: var(--hauteur-vague);
+  background: var(--vague-pied) center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.pied a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--fond); }
+.pied a:hover { color: var(--bordure); }
+.pied :focus-visible { outline-color: var(--bordure); }
+@media (min-width: 60em) { .pied { padding-inline: var(--marge-page); } }
+
+/* ---------- Bandes de saison (accueil et catalogue) ---------- */
+/* Les bandes alternent fond / blanc ; chacune est précédée d'une vague de sa couleur. */
+.saison, .groupe { position: relative; background: var(--fond); --fond-carte: var(--carte); }
+.saison::before, .groupe::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(1px - var(--hauteur-vague));
+  height: var(--hauteur-vague);
+  background: var(--vague-fond) center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+main > .saison:nth-of-type(even), main > .groupe:nth-of-type(odd) { background: var(--carte); --fond-carte: var(--fond); }
+main > .saison:nth-of-type(even)::before, main > .groupe:nth-of-type(odd)::before { background-image: var(--vague-blanche); }
+
+.saison { margin-top: var(--hauteur-vague); padding: 3rem var(--marge-page) 4rem; }
+.saison-tete { max-width: 38rem; margin-bottom: 2rem; }
+.saison-tete .badge { margin-bottom: 0.75rem; }
+.saison h2 { font-size: clamp(2.25rem, 8vw, 4rem); margin-bottom: 0.5rem; }
+.saison-tete p:last-child { font-size: 1.1875rem; color: var(--texte-attenu); }
+.lien-saison { margin-top: 2.5rem; }
+
+/* ---------- Accueil ---------- */
+.accueil {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  gap: 1.5rem 3rem;
+  padding: 2.5rem var(--marge-page) 3rem;
+}
+.accueil-texte { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+.accueil h1 { font-size: clamp(3.25rem, 14vw, 7.5rem); color: var(--texte); }
+.slogan { max-width: 20ch; font-family: "Calistoga", Georgia, serif; font-size: clamp(1.4rem, 4vw, 2.25rem); line-height: 1.2; }
+.accueil-image { width: min(100%, 26rem); justify-self: center; height: auto; }
+.accueil .blob-fond { fill: var(--bordure); }
+.accueil .blob-feuille { fill: var(--primaire); }
+.accueil .petale { fill: var(--accent); }
+.accueil .coeur { fill: var(--texte); }
+.accueil .tige-fleur { fill: none; stroke: var(--primaire); stroke-width: 8; stroke-linecap: round; }
+@media (min-width: 48em) {
+  .accueil { grid-template-columns: 1.1fr 0.9fr; padding-block: 4rem 5rem; min-height: 32rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes flotte { from { transform: translateY(0) rotate(-1.5deg); } to { transform: translateY(-0.75rem) rotate(1.5deg); } }
+  .accueil-image { animation: flotte 6s ease-in-out infinite alternate; }
+}
+
+/* ---------- Cartes de fleurs ---------- */
+.fleurs-saison { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.fleur { display: flex; }
+.fleur a {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background: var(--fond-carte);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-grand);
+  box-shadow: var(--ombre);
+  text-decoration: none;
+  transition: box-shadow 250ms ease, transform 250ms ease, border-color 250ms ease;
+}
+.fleur a:hover { box-shadow: var(--ombre-haute); border-color: var(--primaire); color: var(--texte); }
+.fleur .photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--bordure); }
+.fleur-corps { display: grid; gap: 0.25rem; padding: 1rem 1.25rem 1.25rem; }
+.fleur h3 { font-size: 1.6rem; }
+.fleur .latin { font-style: italic; color: var(--texte-attenu); font-size: 0.9375rem; }
+.fleur .meta { font-size: 0.9375rem; }
+.fleur .badge { justify-self: start; margin-top: 0.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .fleur a:hover { transform: translateY(-4px); }
+  .fleur .photo { transition: transform 300ms ease; }
+  .fleur a:hover .photo { transform: scale(1.04); }
+  .fleur a { isolation: isolate; }
+}
+
+/* ---------- Carrousel de l'accueil ---------- */
+/* Un rail qui défile nativement ; seul lui défile, jamais la page. Le glissement fluide n'existe que sans prefers-reduced-motion. */
+.carrousel { position: relative; }
+.carrousel-rail {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.5rem 0.25rem 1.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primaire) var(--bordure);
+}
+.carrousel-rail .fleur { flex: 0 0 min(78%, 16rem); scroll-snap-align: start; }
+.carrousel-bouton {
+  position: absolute;
+  top: 40%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: var(--carte);
+  color: var(--texte);
+  border: 2px solid var(--primaire);
+  border-radius: 50%;
+  box-shadow: var(--ombre);
+  cursor: pointer;
+  transition: background-color var(--duree) ease, color var(--duree) ease, opacity var(--duree) ease;
+}
+.carrousel-bouton svg { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.carrousel-bouton:hover:not(:disabled) { background: var(--primaire); color: var(--sur-primaire); }
+.carrousel-bouton:disabled { opacity: 0.35; cursor: default; }
+.carrousel-precedent { inset-inline-start: 0.5rem; }
+.carrousel-suivant { inset-inline-end: 0.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .carrousel-rail { scroll-behavior: smooth; }
+}
+
+/* ---------- Pages intérieures (fleurs, fiche, atelier, contact, mentions) ---------- */
+.page { padding: 2rem 1rem 4rem; width: 100%; }
+.page > h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin-bottom: 1.5rem; }
+.texte { max-width: 42rem; }
+.texte > * + * { margin-top: 1rem; }
+.texte h2 { font-size: 1.75rem; margin-top: 2rem; }
+.texte > h2:first-child { margin-top: 0; }
+.page > .texte, .fiche .texte {
+  padding: 1.5rem;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-grand);
+  box-shadow: var(--ombre);
+}
+.credit, .note-demo, .latin { color: var(--texte-attenu); }
+.credit, .note-demo { font-size: 0.875rem; }
+.latin { font-style: italic; }
+.liste { padding-inline-start: 0; }
+.liste li { position: relative; padding-inline-start: 1.75rem; }
+.liste li + li { margin-top: 0.4rem; }
+.liste li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.6em; width: 0.8rem; height: 0.8rem; background: var(--accent); border-radius: 60% 40% 60% 40%; }
+address { font-style: normal; }
+@media (min-width: 48em) { .page > .texte, .fiche .texte { padding: 2.5rem; } }
+@media (min-width: 60em) { .page { padding-inline: var(--marge-page); } }
+
+.filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+.filtres a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  background: var(--carte);
+  color: var(--texte);
+  border: 2px solid var(--primaire);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--duree) ease, color var(--duree) ease;
+}
+.filtres a:hover { background: var(--bordure); }
+.filtres a[aria-current="true"] { background: var(--primaire); color: var(--sur-primaire); }
+
+.groupe { padding: 3rem var(--marge-page) 4rem; }
+.groupe h2 { font-size: clamp(2rem, 6vw, 3.25rem); margin-bottom: 1.5rem; }
+
+.fiche { display: grid; gap: 2rem; align-items: start; }
+.fiche .photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--bordure);
+  border-radius: 46% 54% 42% 58% / 50% 44% 56% 50%;
+  box-shadow: var(--ombre);
+}
+.fiche .badge { margin-top: 0.75rem; }
+.fiche dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.5rem; margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--fond); border-radius: var(--rayon); }
+.fiche dt { font-weight: 700; }
+.fiche dd { margin: 0; }
+.voisines { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3rem; }
+.voisines a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  background: var(--carte);
+  color: var(--texte);
+  border: 2px solid var(--primaire);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--duree) ease;
+}
+.voisines a:hover { background: var(--bordure); }
+@media (min-width: 60em) { .fiche { grid-template-columns: 5fr 6fr; gap: 4rem; } }
+
+.formulaire { display: grid; gap: 1.25rem; max-width: 36rem; }
+.formulaire label { display: grid; gap: 0.35rem; font-weight: 700; }
+.formulaire input, .formulaire select, .formulaire textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--fond);
+  color: var(--texte);
+  border: 2px solid var(--primaire);
+  border-radius: var(--rayon);
+  font: inherit;
+  font-weight: 400;
+  transition: box-shadow var(--duree) ease, background-color var(--duree) ease;
+}
+.formulaire input:hover, .formulaire select:hover, .formulaire textarea:hover { background: var(--carte); box-shadow: var(--ombre); }
+.formulaire textarea { min-height: 9rem; resize: vertical; }
+.formulaire select { cursor: pointer; }
+.formulaire .btn { justify-self: start; }
+.avertissement { padding: 0.75rem 1rem; background: var(--attenue); border-inline-start: 6px solid var(--accent); border-radius: var(--rayon); font-weight: 700; }
+.confirmation { padding: 1rem 1.25rem; background: var(--bordure); border: 2px solid var(--primaire); border-radius: var(--rayon); font-weight: 700; }
+#retour { max-width: 36rem; }
+#retour:not(:empty) { margin-top: 1.25rem; }
+
+/* Catalogue : les bandes de saison prennent toute la largeur, le reste garde les marges de la page */
+.catalogue { max-width: none; padding-inline: 0; padding-bottom: 0; }
+.catalogue > :not(.groupe) { padding-inline: 1rem; }
+.catalogue > .fleurs-saison { padding-bottom: 4rem; }
+.catalogue > .groupe { margin-top: var(--hauteur-vague); }
+@media (min-width: 60em) { .catalogue > :not(.groupe) { padding-inline: var(--marge-page); } }
