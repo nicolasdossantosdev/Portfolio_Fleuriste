@@ -7,7 +7,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contact | Quatre Tiges</title>
-    <meta name="description" content="Écrire à Étienne, fleuriste à Valombre : un bouton mail et un formulaire de démonstration.">
+    <meta name="description" content="Écrire à Étienne, fleuriste à Valombre : un formulaire de démonstration, l'adresse et les horaires de la boutique.">
+    <meta property="og:title" content="Contact | Quatre Tiges">
+    <meta property="og:description" content="Écrire à Étienne, fleuriste à Valombre : un formulaire de démonstration, l'adresse et les horaires de la boutique.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nicolasdossantosdev.github.io/Portfolio_Fleuriste/html/contact.html">
+    <meta property="og:image" content="https://nicolasdossantosdev.github.io/Portfolio_Fleuriste/images/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-20 -20 40 40%22%3E%3Cg fill=%22%23EC4899%22%3E%3Ccircle cy=%22-10%22 r=%228%22/%3E%3Ccircle cx=%229.5%22 cy=%22-3%22 r=%228%22/%3E%3Ccircle cx=%226%22 cy=%228%22 r=%228%22/%3E%3Ccircle cx=%22-6%22 cy=%228%22 r=%228%22/%3E%3Ccircle cx=%22-9.5%22 cy=%22-3%22 r=%228%22/%3E%3C/g%3E%3Ccircle r=%225%22 fill=%22%2315803D%22/%3E%3C/svg%3E">
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -26,28 +32,39 @@
 
     <main id="contenu" class="page">
         <h1>Écrire à Étienne</h1>
-        <div class="texte">
-            <a class="btn btn-mail" href="mailto:bonjour@quatretiges.example?subject=Demande">Envoyer un mail</a>
-            <p class="note-demo">Ce site est un projet de portfolio, ce fleuriste n'existe pas.</p>
+        <div class="contact-grille">
+            <div class="texte">
+                <p class="note-demo">Ce site est un projet de portfolio, ce fleuriste n'existe pas.</p>
 
-            <h2>Ou par le formulaire</h2>
-            <form class="formulaire">
-                <label>Nom <input name="nom" autocomplete="name" required></label>
-                <label>Email <input name="email" type="email" autocomplete="email" required></label>
-                <label>
-                    Fleur
-                    <select id="fleur" name="fleur"><option value="">Aucune en particulier</option></select>
-                </label>
-                <label>Message <textarea name="message" required></textarea></label>
-                <p class="avertissement">Formulaire de démonstration : rien n'est envoyé ni enregistré.</p>
-                <button class="btn" type="submit">Envoyer</button>
-            </form>
-            <p id="retour" role="status"></p>
+                <h2>Par le formulaire</h2>
+                <form class="formulaire">
+                    <label>Nom <input name="nom" autocomplete="name" required></label>
+                    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+                    <label>
+                        Fleur
+                        <select id="fleur" name="fleur"><option value="">Aucune en particulier</option></select>
+                    </label>
+                    <label>Message <textarea name="message" required></textarea></label>
+                    <p class="avertissement">Formulaire de démonstration : rien n'est envoyé ni enregistré.</p>
+                    <button class="btn" type="submit">Envoyer</button>
+                </form>
+                <p id="retour" role="status"></p>
+            </div>
+
+            <div class="texte">
+                <h2>Nous trouver</h2>
+                <address>12 rue des Lavandières, Valombre</address>
+                <p>Téléphone : <a href="tel:+33536491234">05 36 49 12 34</a></p>
+
+                <h2>Horaires</h2>
+                <p>Mardi à samedi 9h-19h, dimanche 9h-13h, fermé le lundi.</p>
+            </div>
         </div>
     </main>
 
     <footer class="pied">
         <p>© 2026 Nicolas Dos Santos. Projet de portfolio, boutique fictive. Photos : crédits sur chaque fiche fleur.</p>
+        <p>Site réalisé par Nicolas Dos Santos, <a href="mailto:nicolas.dossantos.dev@gmail.com">nicolas.dossantos.dev@gmail.com</a></p>
         <p><a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 

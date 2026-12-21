@@ -207,13 +207,13 @@ function construireFiche() {
 }
 
 function construireContact() {
-  document.querySelector(".btn-mail").setAttribute("href", lienMail("Demande"));
   const choix = document.querySelector("#fleur");
   fleurs.forEach((f) => choix.append(el("option", { value: f.id }, f.nom)));
 
   const retour = document.querySelector("#retour");
   document.querySelector(".formulaire").addEventListener("submit", (e) => {
     e.preventDefault();
+    e.target.reset();
     retour.textContent = "Démonstration terminée. Aucun message n'a été envoyé.";
     retour.classList.add("confirmation");
   });

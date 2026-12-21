@@ -1,26 +1,28 @@
 <!DOCTYPE html>
 <!-- © 2026 Nicolas Dos Santos. Tous droits réservés. Projet de portfolio, boutique fictive. -->
-<!-- Le serveur sert cette page à n'importe quelle adresse introuvable, quelle que soit sa profondeur :
-     les chemins partent donc de la racine du site (/). -->
+<!-- Le serveur sert cette page à n'importe quelle adresse introuvable, quelle que soit sa profondeur.
+     Le <base> ci-dessous fixe la racine du site : tous les chemins de la page en dépendent.
+     URL FINALE : le changer ici si le site n'est pas dans /Portfolio_Fleuriste/ (mettre "/" pour un domaine perso).
+     Le lien d'évitement est absent exprès : avec <base>, « #contenu » ramènerait à l'accueil. -->
 <html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="/Portfolio_Fleuriste/">
     <title>Page introuvable | Quatre Tiges</title>
     <meta name="description" content="Cette page n'existe pas sur le site de Quatre Tiges.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-20 -20 40 40%22%3E%3Cg fill=%22%23EC4899%22%3E%3Ccircle cy=%22-10%22 r=%228%22/%3E%3Ccircle cx=%229.5%22 cy=%22-3%22 r=%228%22/%3E%3Ccircle cx=%226%22 cy=%228%22 r=%228%22/%3E%3Ccircle cx=%22-6%22 cy=%228%22 r=%228%22/%3E%3Ccircle cx=%22-9.5%22 cy=%22-3%22 r=%228%22/%3E%3C/g%3E%3Ccircle r=%225%22 fill=%22%2315803D%22/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <a class="evitement" href="#contenu">Aller au contenu</a>
     <header>
         <nav class="nav" aria-label="Principal">
-            <a class="logo" href="/index.html">Quatre Tiges</a>
+            <a class="logo" href="index.html">Quatre Tiges</a>
             <ul>
-                <li><a href="/html/fleurs.html">Fleurs</a></li>
-                <li><a href="/html/atelier.html">L'atelier</a></li>
+                <li><a href="html/fleurs.html">Fleurs</a></li>
+                <li><a href="html/atelier.html">L'atelier</a></li>
             </ul>
-            <a class="btn" href="/html/contact.html">Écrire à Étienne</a>
+            <a class="btn" href="html/contact.html">Écrire à Étienne</a>
         </nav>
     </header>
 
@@ -28,14 +30,15 @@
         <h1>Page introuvable</h1>
         <div class="texte">
             <p>Cette page n'existe pas, ou elle a quitté la vitrine comme une fleur hors saison.</p>
-            <p><a class="btn" href="/index.html">Retour à l'accueil</a></p>
-            <p><a href="/html/fleurs.html">Voir toutes les fleurs</a></p>
+            <p><a class="btn" href="index.html">Retour à l'accueil</a></p>
+            <p><a href="html/fleurs.html">Voir toutes les fleurs</a></p>
         </div>
     </main>
 
     <footer class="pied">
         <p>© 2026 Nicolas Dos Santos. Projet de portfolio, boutique fictive. Photos : crédits sur chaque fiche fleur.</p>
-        <p><a href="/html/mentions-legales.html">Mentions légales</a></p>
+        <p>Site réalisé par Nicolas Dos Santos, <a href="mailto:nicolas.dossantos.dev@gmail.com">nicolas.dossantos.dev@gmail.com</a></p>
+        <p><a href="html/mentions-legales.html">Mentions légales</a></p>
     </footer>
 </body>
 </html>

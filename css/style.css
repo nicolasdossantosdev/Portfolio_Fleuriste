@@ -231,11 +231,11 @@ main > .saison:nth-of-type(even)::before, main > .groupe:nth-of-type(odd)::befor
 .accueil h1 { font-size: clamp(3.25rem, 14vw, 7.5rem); color: var(--texte); }
 .slogan { max-width: 20ch; font-family: "Calistoga", Georgia, serif; font-size: clamp(1.4rem, 4vw, 2.25rem); line-height: 1.2; }
 .accueil-image { width: min(100%, 26rem); justify-self: center; height: auto; }
-.accueil .blob-fond { fill: var(--bordure); }
-.accueil .blob-feuille { fill: var(--primaire); }
-.accueil .petale { fill: var(--accent); }
-.accueil .coeur { fill: var(--texte); }
-.accueil .tige-fleur { fill: none; stroke: var(--primaire); stroke-width: 8; stroke-linecap: round; }
+.blob-fond { fill: var(--bordure); }
+.blob-feuille { fill: var(--primaire); }
+.petale { fill: var(--accent); }
+.coeur { fill: var(--texte); }
+.tige-fleur { fill: none; stroke: var(--primaire); stroke-width: 8; stroke-linecap: round; }
 @media (min-width: 48em) {
   .accueil { grid-template-columns: 1.1fr 0.9fr; padding-block: 4rem 5rem; min-height: 32rem; }
 }
@@ -326,7 +326,7 @@ main > .saison:nth-of-type(even)::before, main > .groupe:nth-of-type(odd)::befor
 .texte > * + * { margin-top: 1rem; }
 .texte h2 { font-size: 1.75rem; margin-top: 2rem; }
 .texte > h2:first-child { margin-top: 0; }
-.page > .texte, .fiche .texte {
+.page > .texte, .contact-grille > .texte, .fiche .texte {
   padding: 1.5rem;
   background: var(--carte);
   border: 1px solid var(--bordure);
@@ -341,7 +341,10 @@ main > .saison:nth-of-type(even)::before, main > .groupe:nth-of-type(odd)::befor
 .liste li + li { margin-top: 0.4rem; }
 .liste li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.6em; width: 0.8rem; height: 0.8rem; background: var(--accent); border-radius: 60% 40% 60% 40%; }
 address { font-style: normal; }
-@media (min-width: 48em) { .page > .texte, .fiche .texte { padding: 2.5rem; } }
+.atelier-image { display: block; width: min(100%, 18rem); height: auto; margin: 0 auto 1.5rem; }
+.contact-grille { display: grid; gap: 2rem; align-items: start; }
+.contact-grille > .texte { max-width: none; }
+@media (min-width: 48em) { .page > .texte, .contact-grille > .texte, .fiche .texte { padding: 2.5rem; } }
 @media (min-width: 60em) { .page { padding-inline: var(--marge-page); } }
 
 .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
@@ -393,7 +396,7 @@ address { font-style: normal; }
   transition: background-color var(--duree) ease;
 }
 .voisines a:hover { background: var(--bordure); }
-@media (min-width: 60em) { .fiche { grid-template-columns: 5fr 6fr; gap: 4rem; } }
+@media (min-width: 60em) { .fiche { grid-template-columns: 5fr 6fr; gap: 4rem; } .contact-grille { grid-template-columns: 3fr 2fr; gap: 3rem; } }
 
 .formulaire { display: grid; gap: 1.25rem; max-width: 36rem; }
 .formulaire label { display: grid; gap: 0.35rem; font-weight: 700; }
